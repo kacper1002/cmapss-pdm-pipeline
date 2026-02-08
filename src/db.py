@@ -28,7 +28,12 @@ def get_engine() -> Engine:
         raise ValueError(f"Missing env vars in .env: {missing}")
 
     url = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{name}"
-    return create_engine(url, future=True)
+    return create_engine(
+        url, 
+        future=True,
+        pool_pre_ping=True,
+        hide_parameters=True,
+        )
 
 def test_connection(engine: Engine) -> None:
     with engine.connect() as conn:
